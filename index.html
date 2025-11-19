@@ -10,125 +10,126 @@
       body {
         font-family: Arial, sans-serif;
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background-size: 100%;
         color: white;
         text-align: center;
         padding: 50px;
-        min-height: 100vh;
+        /* min-height: 100vh; */
         margin: 0;
       }
       
-      h1 {
+      h2 {
         font-size: 3em;
         text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         margin-top: 100px;
         animation: fadeIn 1s ease-in;
       }
-      
+      ul{
+        list-style-position: inside;
+        text-align: left;
+        display: inline-block;
+        margin: 0 auto 1em;
+        padding-left: 0;
+      }
     
     </style>
   </head>
 
 <body>
-<h1>Play Bear Ninja Hunter!</h1>
- 
+	<!-- display game rules -->
+<h2 style ="margin-bottom: 1em;">Play Bear, Ninja, Hunter!</h2>
+
+<p style="margin-bottom: 2em;">Play against the computer<p>
+
+<ul style="margin-bottom: 2em;">
+  <li>The Bear Beats the Hunter.</li>
+  <li>The Hunter Beats the Ninja.</li>
+  <li>And the Ninja Beats the Bear.</li>
+</ul>
+
+<p style="margin-bottom: 1em;">Click a button to select your choice.</p>
+
+<hr>
+<div class = "choices">	
+<button id="BearBtn">Bear</button>
+<button id="NinjaBtn">Ninja</button>
+<button id="HunterBtn">Hunter</button>
+</div>
+<hr>
+<div id = "result">
+	<!-- result will be displayed here -->
+</div>
 <script>
-  //Get name from user
-  let uname = prompt('Welcome to Bear, Hunter, Ninja. Please enter your name: ');
 
-  //display welcome message 
-  let amessage = `Hi, ${uname}`;
-  console.log(amessage + ' Let\'s play!');
-  alert(amessage);    
+const BearBtn = document.getElementById("BearBtn");
+const NinjaBtn = document.getElementById("NinjaBtn");
+const HunterBtn = document.getElementById("HunterBtn");
+const resultDisplay = document.getElementById("result")	
 
-  //store game choice options in an array
-  let choices = ["bear", "hunter", "ninja"];
+BearBtn.addEventListener("click", ()=>{
+	playRound("Bear")
+});
+NinjaBtn.addEventListener("click", ()=>{
+	playRound("Ninja")
+});	
+HunterBtn.addEventListener("click", () =>{
+	playRound("Hunter")
+});	
 
-  //loop to allow player to play again
-  let playAgain = true;
+//Process player choice and randomly generate computer choice
+function playRound (playerChoice) {
+	const choices = ["Bear", "Ninja", "Hunter"];
+	const computerChoice = choices[Math.floor (Math.random () * choices.length)];
+    const outcome = getWinner(playerChoice,computerChoice);
+    resultDisplay.innerHTML = `
+        <p>You chose: <strong>${playerChoice}</strong></p>
+        <p>Computer chose: <strong>${computerChoice}</strong></p>
+	<h3 style="margin-bottom: 0em;">${outcome}</h3>
+    `;
+}
+function getWinner(player, computer) {
+    if (player === computer) return "It's a tie!";
+
+    const playerWins =
+        (player === "Bear" && computer === "Hunter") ||
+        (player === "Hunter" && computer === "Ninja") ||
+        (player === "Ninja" && computer === "Bear");
+
+    return playerWins ? "You win!" : "The computer wins!"
+}
+
+
+
+
+
+// 	(
+// ){
+// 	resultDisplay.textContent = "You win!";
+// 	}
+
+// 	else if (
+// 	(player === "Bear" && computer === "Hunter") ||
+// 	(player === "Ninja" && computer === "Bear") ||
+// 	(player === "Hunter" && computer === "Ninja")
+// ){
+// 	resultDisplay.textContent = "The computer wins!"
+//    }
+// 	else {
+// 		resultDisplay.textContent = "It's a tie!"
+// 	}
+// }
+	 
   
-  while (playAgain) {
-    //get role choice from user
-    let userInput = prompt("Who are you? Bear, Hunter, or Ninja: ");
-    
-    //check if user hit cancel or entered invalid input
-    if (userInput === null || userInput === "") {
-        alert("Press F5 to play again.");
-        continue
-    }
-    
-    //use forced case to standardize player input (convert to lowercase)
-    userInput = userInput.toLowerCase();
-    
-    //validate input is one of the valid choices
-    if (userInput !== "bear" && userInput !== "hunter" && userInput !== "ninja") {
-        alert("Press F5 to play again.");
-        continue;
-    }
-    
-    let choiceMessage = `${uname} you picked ${userInput}`;
+//   function compareChoices(playerChoice) {
+//     const computerChoice = getComputerChoice();
+//     const result = getWinner(playerChoice, computerChoice);
+//     alert(`You chose ${playerChoice}, computer chose ${computerChoice}. ${result}`);
+//   }
+   
 
-    //display user name and role choice
-    alert(choiceMessage);
+   
 
-    //randomize a number to use as computer choice
-    let randomIndex = Math.floor(Math.random() * 3);
-    
-    //traverse the array to extract computer choice
-    let computerChoice = choices[randomIndex];
-
-    //display computer choice
-    console.log(`The computer picked ${computerChoice}!`);
-    alert(`The computer picked ${computerChoice}!`);
-
-    //create combination string for switch
-    let combination = userInput + computerChoice;
-
-    //use switch to determine the winner
-    let winner;
-    switch (combination) {
-        case "bearbear":
-            winner = "Tie";
-            break;
-        case "ninjaninja":
-            winner = "Tie";
-            break;
-        case "hunterhunter":
-            winner = "Tie";
-            break;
-        case "bearninja":
-            winner = "User";
-            break;
-        case "ninjahunter":
-            winner = "User";
-            break;
-        case "hunterbear":
-            winner = "User";
-            break;
-        case "hunterninja":
-            winner = "Computer";
-            break;
-        case "bearhunter":
-            winner = "Computer";
-            break;
-        case "ninjabear":
-            winner = "Computer";
-            break;
-        default:
-            winner = "Error - invalid choices";
-    }
-
-    //display the result
-    alert(`Winner: ${winner}`);
-    console.log(`Winner: ${winner}`);
-    
-    //ask if player wants to play again
-    let response = prompt("Do you want to play again? (yes/no): ");
-    if (response === null || response.toLowerCase() !== "yes") {
-        playAgain = false;
-        alert(`Thanks for playing, ${uname}!`);
-        console.log(`Game ended. Thanks for playing, ${uname}!`);
-    }
-  }
+  
 </script>
 </body>
 </html>
